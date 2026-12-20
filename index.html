@@ -1,251 +1,77 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <script>
-    document.documentElement.classList.add('js');
-    try {
-      var savedTheme = localStorage.getItem('bm-theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        document.documentElement.dataset.theme = savedTheme;
-      }
-    } catch (error) { /* storage unavailable */ }
-  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tech Binder — Ben Moyer</title>
-  <meta name="description" content="A detailed hardware binder for the three machines that run Ben Moyer's infrastructure: a Dell OptiPlex 3090 SFF, a Lenovo ThinkCentre M910q Tiny, and a Dell OptiPlex 7050 Micro.">
+  <title>Ben Moyer</title>
+  <meta name="description" content="Ben Moyer builds software and runs a small homelab. A few projects from GitHub and the workbench.">
   <meta name="author" content="Ben Moyer">
-  <meta name="theme-color" content="#08080A">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://benmoyer.org/">
-
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://benmoyer.org/">
-  <meta property="og:site_name" content="Ben Moyer">
-  <meta property="og:title" content="Tech Binder — Ben Moyer">
-  <meta property="og:description" content="Three machines, fully documented: OptiPlex 3090 SFF, ThinkCentre M910q Tiny, and OptiPlex 7050 Micro.">
+  <meta property="og:title" content="Ben Moyer">
+  <meta property="og:description" content="Software, homelab and experiments. A few projects from GitHub and the workbench.">
   <meta property="og:image" content="https://benmoyer.org/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hardware binder — three machines documented in full.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tech Binder — Ben Moyer">
-  <meta name="twitter:description" content="Three machines, fully documented: OptiPlex 3090 SFF, ThinkCentre M910q Tiny, and OptiPlex 7050 Micro.">
-  <meta name="twitter:image" content="https://benmoyer.org/og.png">
-  <meta name="twitter:image:alt" content="Hardware binder — three machines documented in full.">
-  <meta name="color-scheme" content="dark light">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Tech Binder — Ben Moyer",
-    "url": "https://benmoyer.org/",
-    "about": [
-      { "@type": "Product", "name": "Dell OptiPlex 3090 SFF" },
-      { "@type": "Product", "name": "Lenovo ThinkCentre M910q Tiny" },
-      { "@type": "Product", "name": "Dell OptiPlex 7050 Micro" }
-    ],
-    "author": { "@type": "Person", "name": "Ben Moyer" }
-  }
-  </script>
-
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="avatar.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261113b">
-
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-    }
-  }
-  </script>
+  <link rel="stylesheet" href="assets/css/main.css?v=20261220">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<main class="page">
 
-<div class="grain" aria-hidden="true"></div>
+  <header class="intro">
+    <h1>Ben Moyer</h1>
+    <p>
+      I build software and run a small homelab. Here are a few things
+      I've made, from GitHub and from the workbench.
+    </p>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://github.com/Bamoyski">GitHub</a>
+      <a href="mailto:bamoyskistudios@gmail.com">Email</a>
+    </nav>
+  </header>
 
-<div class="scene-layer" id="scene-layer" aria-hidden="true">
-  <canvas id="scene"></canvas>
-</div>
+  <section class="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
 
-<header class="topbar" id="topbar">
-  <div class="wrap topbar-inner">
-    <a class="wordmark" href="#top">
-      Ben Moyer
-      <span>Tech binder</span>
-    </a>
-
-    <nav class="tabs" id="spine-links" aria-label="Binder sections"></nav>
-
-    <div class="topbar-actions">
-      <button class="icon-btn" id="motion-toggle" type="button" aria-pressed="false" aria-label="Reduce motion" title="Reduce motion">
-        <i data-lucide="waves" aria-hidden="true"></i>
-      </button>
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
-        <i class="icon-sun" data-lucide="sun" aria-hidden="true"></i>
-        <i class="icon-moon" data-lucide="moon" aria-hidden="true"></i>
-      </button>
-      <a class="btn" href="https://github.com/Bamoyski" target="_blank" rel="noopener">
-        <i data-lucide="github" aria-hidden="true"></i>
-        GitHub
-      </a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-  <!-- ============================== cover ============================== -->
-  <section class="cover" id="top" aria-labelledby="cover-title">
-    <div class="wrap cover-grid">
-      <div class="cover-copy">
-        <span class="eyebrow">Hardware inventory · revision 2026-11</span>
-        <h1 id="cover-title">Tech <em>binder</em></h1>
-        <p class="lede">
-          Three refurbished business desktops running every service behind
-          ProxVM and Bamoyski Studios. Full platform specifications, port maps,
-          what lives inside each chassis, and the things that went wrong.
+    <ul class="project-list">
+      <li class="project">
+        <div class="project-head">
+          <h3><a href="https://github.com/Bamoyski/ProxVM">ProxVM</a></h3>
+          <span class="meta">TypeScript · GitHub</span>
+        </div>
+        <p>
+          Self-hosted homelab VM management for Proxmox VE and Apache
+          Guacamole: cloud-init provisioning, a credential vault, RBAC and
+          RDP/SSH/VNC sessions.
         </p>
-      </div>
+      </li>
 
-      <div class="cover-stage">
-        <div class="viewport" data-viewport data-cover="true" data-plate="optiplex-3090-sff">
-          <img class="vp-product" src="assets/img/machines/optiplex-3090-sff.png" alt="Dell OptiPlex 3090 SFF small form factor desktop" width="594" height="832" decoding="async">
-          <span class="vp-tag vp-tag--tl">LIVE RENDER</span>
-          <span class="vp-tag vp-tag--tr">OPTIPLEX 3090 SFF</span>
-          <span class="vp-tag vp-tag--bl">PHOTOGRAPH, NOT A RENDER</span>
-          <span class="vp-tag vp-tag--br">SCROLL TO ROTATE</span>
-          <span class="vp-axis vp-axis--h" aria-hidden="true"></span>
+      <li class="project">
+        <div class="project-head">
+          <h3><a href="https://github.com/Bamoyski/resonate-win">Resonate</a></h3>
+          <span class="meta">Rust · GitHub</span>
         </div>
-      </div>
-    </div>
-    <div class="wrap">
-      <dl class="cover-meta" id="cover-meta"></dl>
-    </div>
+        <p>
+          A Windows GUI for Bowers &amp; Wilkins headphones and AirPods Pro 3
+          that talks BLE GATT directly. One exe, no background service.
+        </p>
+      </li>
+    </ul>
+
+    <p class="more">
+      More on <a href="https://github.com/Bamoyski?tab=repositories">GitHub</a>.
+    </p>
   </section>
 
-  <!-- ============================= contents ============================= -->
-  <section class="section wrap" id="contents" aria-labelledby="contents-title">
-    <div class="section-head reveal">
-      <span class="sh-index">00</span>
-      <h2 id="contents-title">Contents</h2>
-      <span class="sh-note">3 nodes · 1 switch · 1 UPS</span>
-    </div>
-    <div class="reveal" id="contents-table"></div>
-  </section>
+  <footer class="foot">
+    <span>© 2026 Ben Moyer</span>
+    <span>Runs on hardware I own.</span>
+  </footer>
 
-  <!-- ============================== sheets ============================== -->
-  <div id="sheets"></div>
-
-  <!-- ============================= topology ============================= -->
-  <section class="section wrap" id="topology" aria-labelledby="topology-title">
-    <div class="section-head reveal">
-      <span class="sh-index">04</span>
-      <h2 id="topology-title">Topology</h2>
-      <span class="sh-note">VLAN 20 · 1 GbE switched fabric</span>
-    </div>
-    <div class="reveal" id="topology-diagram"></div>
-    <div class="topology-legend reveal">
-      <div class="tl-block">
-        <h3>Switch</h3>
-        <ul>
-          <li><b>TP-Link TL-SG108</b> — 8 × 1 GbE unmanaged</li>
-          <li>Management address 10.10.20.2</li>
-          <li>Two ports left spare for the guest VLAN</li>
-        </ul>
-      </div>
-      <div class="tl-block">
-        <h3>Power</h3>
-        <ul>
-          <li><b>APC BX950MI</b> — 640 VA, line interactive</li>
-          <li>Outlets reserved for the 3090 SFF and the M910q</li>
-          <li>7050 Micro runs on the switched outlet</li>
-        </ul>
-      </div>
-      <div class="tl-block">
-        <h3>Traffic</h3>
-        <ul>
-          <li>Cluster heartbeat and migration over the primary link</li>
-          <li>Replication and backups between node 01 and node 03</li>
-          <li>Storage throughput caps at roughly 110 MB/s per link</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== about ============================== -->
-  <section class="about" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="sh-index">05</span>
-        <h2 id="about-title">About</h2>
-        <span class="sh-note">ProxVM · Bamoyski Studios</span>
-      </div>
-
-      <div class="about-grid">
-        <div class="reveal">
-          <p class="about-lede">Everything here runs on hardware I own, <em>documented properly.</em></p>
-          <p>
-            These three machines came out of a business refresh cycle. They were
-            cheap, quiet, and identical enough that a single binder covers the
-            lot. ProxVM manages them; this page is the part the software cannot
-            tell you.
-          </p>
-          <p>
-            The specifications below reflect what is actually installed, not the
-            maximum the platform allows. Where a number depends on the
-            configuration, the notes say so.
-          </p>
-          <p>
-            ProxVM is the open-source control plane that sits on top of this
-            hardware. Bamoyski Studios runs game servers and homelab VMs on the
-            same nodes.
-          </p>
-        </div>
-
-        <div class="contact reveal" style="--d: .08s">
-          <h3>Get in touch</h3>
-          <div class="contact-row">
-            <span>Email</span>
-            <a href="mailto:bamoyskistudios@gmail.com">bamoyskistudios@gmail.com</a>
-          </div>
-          <div class="contact-row">
-            <span>Repository</span>
-            <a href="https://github.com/Bamoyski/ProxVM" target="_blank" rel="noopener">github.com/Bamoyski/ProxVM</a>
-          </div>
-          <div class="contact-row">
-            <span>Studio</span>
-            <a href="https://bamoyski-studios.pages.dev" target="_blank" rel="noopener">bamoyski-studios.pages.dev</a>
-          </div>
-          <div class="contact-row">
-            <span>Copy address</span>
-            <button class="copy-btn" type="button" data-copy="bamoyskistudios@gmail.com" aria-label="Copy email address" aria-live="polite">
-              <i data-lucide="copy" aria-hidden="true"></i>
-              <span>Copy</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
-
-<footer>
-  <div class="wrap footer-inner">
-    <span class="footer-note">© 2026 Ben Moyer — hardware binder</span>
-    <span class="footer-note">Product photography: Dell and Lenovo, via PC Liquidations and Amazon</span>
-    <span class="footer-note">Three.js · static HTML, CSS &amp; JavaScript · hosted on Cloudflare</span>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" defer></script>
-<script type="module" src="assets/js/main.js?v=20261113b"></script>
 </body>
 </html>
